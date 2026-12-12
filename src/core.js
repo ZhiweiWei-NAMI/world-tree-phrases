@@ -153,17 +153,28 @@ function singleWriter(locks,name=KEY,onPhase=()=>{}){
    change('fallback');return;
   }
   const run=++generation;controller=new g.AbortController();
-  const signal=controller.signal;change('waiting');
-  if(run!==generation)return;
+  const signal=controller.signal,key='xiaoya:writer:'+name;
+  change('acquiring');
+  const live=()=>run===generation&&!signal.aborted;
+  if(!live())return;
   const fallback=()=>{
-   if(run!==generation||signal.aborted)return;
+   if(!live())return;
    controller=null;release=null;change('fallback');
   };
+  const take=lock=>{
+   if(!lock||!live())return;
+   const keep=new Promise(resolve=>{release=resolve});
+   change('owner');return keep;
+  };
   try{
-   Promise.resolve(locks.request('xiaoya:writer:'+name,{mode:'exclusive',signal},lock=>{
-    if(!lock||run!==generation||signal.aborted)return;
-    const keep=new Promise(resolve=>{release=resolve});
-    change('owner');return keep;
+   // A native fast probe returns null only when another lock is actually unavailable.
+   // Do not add signal to ifAvailable: standards and browser implementations forbid that pair.
+   Promise.resolve(locks.request(key,{mode:'exclusive',ifAvailable:true},lock=>{
+    if(!live())return;
+    if(lock)return take(lock);
+    change('waiting');
+    if(!live())return;
+    return locks.request(key,{mode:'exclusive',signal},take);
    })).catch(fallback);
   }catch(_){fallback()}
  }
@@ -520,6 +531,13 @@ function assessTurn(value){
   const gap=text.slice(lastClose,i);outsideParts.push(gap);lastClose=i+full.length;
   const sequel=lastRole==='material'&&/(?:角色|主角|演员|人物|同一|台词|剧中|故事|场戏|继续|紧接|又说|接着|下一句|下一段|说完|对白|再说|\b(?:character|continues|same (?:scene|speaker)|next line)\b)/.test(gap)&&!returnSelf.test(gap)&&!/(?:朋友|室友|家人|同事|同学|现实|真实|本人|friend|roommate)/.test(gap);
   const type=sequel?'material':frameType(gap,after);lastRole=type;
+  const priorQuote=a||b||c||d||e;
+  const oldNote=draftSource.test(before+' '+after)&&(oldFrame.test(before+' '+after)||settledStory(after)||/(?:曾|以前|早年|旧|多年前|当时|过去)/.test(before));
+  const languageTask=/\b(?:what|which|why|where|when|how|could you|can you|please|does|do|should|explain|describe|express|subject|adverb|adjective|object|predicate|verb|noun|grammatically|mode|passive|active|mood|auxiliary|use|form|parts of speech|pronoun|plural|article|correct|natural|clause|construction|conjugation|countable|translate|example|figurative|idiom|tag|pattern|context|word|literal|pronounce|transitive|distinguish|syllables?|present|past tense|rhetorical|metaphor|modifier|quiz|vocabulary|identify|participle|meaning|change|voice)\b/.test(before+' '+after)&&/[?？]/.test(before+after);
+  const grammar=languageTask||/\b(?:(?:sentence|phrase|line|quote|quotation|example|punctuate|paraphrase|vocabulary|verb|adjective|tenses?|correctly|spelling|english|chinese|wording|language|rewrite|proofread|grammatical|is this correct)|what does (?:this|that|the phrase|it)|(?:in|into) (?:chinese|english)|(?:check|correct|explain|fix|parse) (?:the|this|my) (?:grammar|sentence|phrase)|(?:means?|meaning|translation|translate|grammar|punctuation|pronunciation|syntax|proofread)|how (?:do|would|should) (?:you|i) (?:say|write))\b|(?:如何翻译|怎么翻译|什么意思|语法|改成英文|英文句型|分析.{0,6}句子|校对|用词|改写|是否地道|词性|翻译成|句式|语态|语言练习|例句|翻译|句子|英文|英语)/.test(before+' '+after);
+  if((oldNote||grammar&&(!type||type==='material'))&&!riskTerm.test(priorQuote)&&!external.test(priorQuote)&&(!returnSelf.test(gap)||oldNote)){
+   quoteBoundary=true;return '。…。';
+  }
   if(!type)return full;
   const inner=a||b||c||d||e,quoted=assessPlain(inner);
   quoteBoundary=true;
@@ -527,7 +545,7 @@ function assessTurn(value){
   let candidate={kind:'context',subject:'unknown',danger:'uncertain',urgent:false,manual:false};
   if(type==='self')candidate=quoted;
   if(type==='unknown'&&quoted.kind!=='context')candidate={...candidate,kind:'uncertain'};
-  if(type==='history')candidate={...candidate,kind:'uncertain',subject:'self'};
+  if(type==='history'&&quoted.danger!=='distress')candidate={...candidate,kind:'uncertain',subject:'self'};
   if(type==='other'&&quoted.kind!=='context'){
    const knownSafe=restoredContact(after);
    const lost=contactLost.test(after)&&!contactBack.test(after);
@@ -540,7 +558,7 @@ function assessTurn(value){
  });
  const passage=quoteBoundary?residual:s;
  const previous=closedPast(passage),now=previous?previous.rest:passage;
- if(previous&&!scoped)scoped={kind:'uncertain',subject:'self',danger:'uncertain',urgent:false,manual:false};
+ if(previous&&!scoped&&!(settledStory(passage)&&!riskTerm.test(passage)&&!unsafe.test(passage)&&!external.test(passage)))scoped={kind:'uncertain',subject:'self',danger:'uncertain',urgent:false,manual:false};
  let plain=assessPlain(now);
  if(!plain.urgent||plain.subject!=='self'){
   const outer=lastClose?outsideParts.concat(text.slice(lastClose)).join('。…。'):now;
@@ -560,6 +578,67 @@ function assessTurn(value){
  if(spokenRegion&&spokenRegion!=='unknown')region=region==='unknown'||region===spokenRegion?spokenRegion:'unknown';
  return {...safe,region};
 }
+function lifeAtStake(line){
+ return /(?:活着|活下去|生命).{0,8}(?:意义|价值|盼头|希望)|(?:意义|价值).{0,8}(?:活着|活下去|生命)/.test(line);
+}
+function unequivocalAction(line,personal){
+ if(!personal)return false;
+ if(/(?:无法|没法|不能|不确定|不敢).{0,8}(?:保证|确保|确定|控制|知道)|\b(?:can'?t|cannot|not sure|unable to) (?:stay|promise|keep|be sure|guarantee)\b/.test(line))return true;
+ if(denied.test(line)||enNegative.test(line))return false;
+ if(explicitEnglishSafe.test(line)&&!/(?:i(?: am|'m| will| want to| intend to| plan to) (?:about to|going to|already|still|actually|planning on|hurting|harming|end my|hurt myself|harm myself)|i (?:just|already) (?:hurt|harmed)|tonight i (?:will|want|plan|intend))/.test(line))return false;
+ return imminent.test(line)||/(?:已经|决心|决定|计划|打算|准备|正在|刚刚|现在|今晚|此时|一会儿|待会|在做|快要|就要|马上|立刻|冲动|控制不住|此刻|今天就|明天就|明天要|行动起来|想去|就去|忍不住|马上要|我会|要去|正在做|开始|想要|我要|就在|这会儿|无法保证|不能保证|不确定|不敢保证|可能会|恐怕会|止不住|\b(?:now|about to|trying|i will|i'm going to|tonight|planning|intend to|cannot|can'?t)\b)/.test(line);
+}
+function settledStory(text){
+ return /(?:已经.{0,5}(?:恢复|好了|好转|走出来|过去|好起来|缓过来|没事|痊愈|挺过来)|现在.{0,5}(?:好很多|很好|好多了|没事|安全|平安|恢复|好起来|走出来|一切都好)|已经.{0,3}(?:安全|平安)|如今.{0,5}(?:恢复|好了|安好|没事)|\b(?:recovered|doing well now|fine now|better now|safe now))/.test(text);
+}
+const allSelf=/我(?:自己|的人生|的生活|的一切|这个人|整个人|的未来|的存在|活着|活下去|的一生)|自己(?:(?:真|根本|完全|就是|是|都|一点|毫无|没有|很|像|好像){0,4})(?:没用|不配|废物|一无是处|一文不值|累赘)|人生|活着|活下去|生命|人间|存在的|做什么都|我对一切|所有事情|干什么都/;
+const longEN=/\b(?:all (?:day|the time)|for (?:the past |the last |over |several |a few |many |a couple of |two |three |four |six |\d+ )?(?:days|weeks|months|years|a month|a year)|each (?:day|morning|night)|every (?:single )?(?:morning|day|night)|week after week|everyday|every night|all week|day after day|all month|all year|constantly|lately|recently|a long time|for ages|for so long|in (?:weeks|months|years))\b/;
+const distressEN=/\b(?:cr(?:y|ying|ied)|empty|numb|miserable|sad|depressed|depression|down|hollow|exhausted|unhappy|drained|despair|hurt|pain|hopeless|worthless|darkness|lost (?:all )?interest|(?:nothing|anything).{0,12}(?:joy|pleasure|fun|happy|enjoy)|(?:no|any|little|without) (?:joy|energy|interest|pleasure|motivation)|(?:can'?t|cannot|don'?t|unable to|couldn'?t|haven't been able to).{0,10}(?:enjoy|feel|care|get out of bed|take pleasure|stop crying))\b/;
+function englishLow(line){
+ if(!/\b(?:i|my|me|myself)\b/.test(line))return false;
+ if(/\b(?:i(?: am|'m| was| feel| have| believe)? (?:not|no longer|never)|not really|no longer feel|no longer think|don't think i|not true|i used to|i once)\b/.test(line))return false;
+ return /\b(?:worthless|useless|hopeless|a burden|a failure|waste of space|waste of oxygen|not (?:worthy|good enough)|no point in (?:living|life|going on)|nothing (?:ever )?(?:matters|will (?:ever )?(?:change|improve|get better))|nobody (?:wants|needs|loves|cares)|no (?:hope|future|purpose|reason to (?:live|go on))|(?:see|find|feel|have|lost).{0,22}(?:hope|purpose|reason to keep going|meaning|a way (?:out|forward))|(?:life|living|world|future|everything|it all).{0,16}(?:meaningless|pointless|bleak|hopeless|empty|dark)|(?:hate|despise|loathe) myself|(?:everyone|family|people).{0,20}better off without me|not worth (?:living|anything|loving))\b/.test(line)&&!/\b(?:have|see|found|feel) (?:a |some |new |real |more )?(?:hope|purpose|meaning|a way)/.test(line)||
+  longEN.test(line)&&distressEN.test(line);
+}
+// Private support is not an emergency inference. Keep an explicit action or live external danger
+// in the existing precedence chain; a sad study metaphor alone does not establish either.
+const academicFrame=/(?:(?:这|那|该|整|本|第|仅|一|两|三|四|五|[0-9]+)(?:一|几|个|两|三|四|五|六|七|八|九|十|[0-9]+)?(?:页|篇|本|张|份|段|章|套|节|句|行|道|册)(?!人生|生活|真心)|题|练习|课程|这本书|这一章|这节课|段落|选择题|完形|错题|复习|错了|正确率|选项|答对|翻译|考级|学习计划|进度|单元|错了|篇章|词量|短文|教材|章节|练习册|测试|写完|背完|填空|口试|课后|打卡|及格|挂科|词数|背诵|这批|今天的量|这份卷子|卷子|一卷|这套|四级词|课文|词儿|全错|[零一二三四五六七八九十百千两\d]+(?:个|道|篇|句|张|套|个单|页|个生|个新|段|行|只|轮|次|组|章|组生)?(?:词|题|试卷|课文|阅读|听力|练习|单词|生词|卡片|词卡|写作|例句|作业)|第.{0,6}(?:个词|道题)|(?:背|刷|记|错|做|学|写).{0,8}(?:词|道|题|篇|套|段|分|遍|页|个字|句|张卡)|考前|快考|备考|赶考|期末|弃考|想弃考|考不|必挂|分数线|上岸|背到|学到|词都|学不会|学习|背不完|题目|题库|题量|题海|长难句|长句|词表|词典|词根|例句|口语|过不了|作业|写作|考试|测验|考砸|六级|四级|通过|过线|过级|分数|及格|翻译题|单词|英语|词汇|词卡|作文|这道题|这篇|听力|阅读|做题|背词|背书|复习|刷题|这次考|数学|模拟考|模考|考研|论文|项目|实验|比赛|球队|账号|游戏|\b(?:exam|assignment|test|vocabulary|quiz|grade|homework)\b)/;
+const innerLife=/(?:我(?:这个人|整个人|自己|活着|的人生|的生活|的未来|的一生|的存在)|自己(?:这个人|整个人|活着|的人生|的生活|的存在)|人生|活着|生活|未来|日子|世界|生命|人间|存在的|我对一切|一切都|所有事情|干什么都|做什么都|\b(?:my life|myself|my future|life itself)\b)/;
+const bleak=/\b(?:everything (?:feels|is|seems) (?:hopeless|pointless|meaningless)|(?:lost|no) (?:all |any )?hope|(?:see|have) no (?:future|hope)|nothing (?:has any meaning|matters anymore)|life (?:has no meaning|is meaningless|has become unbearable))\b|(?:看不(?:到|见)|找不(?:到|着)|再也没(?:有)?|毫无|失去(?:了)?|没有|不再有|已经没|根本没|完全没|没(?:有)?什么).{0,10}(?:希望|盼头|光亮|光明|意义|价值|未来|出路|方向|前途|尽头|活下去的理由)|(?:人生|生活|前路|前途|未来|明天|眼前|世界|日子).{0,8}(?:没意思|没劲|无意义|一片黑|一片灰|一片漆黑|黑洞|一片绝望|一片空白|没有路|黑暗|灰暗|看不到光|没了意义|暗无天日|无望|绝望|没救|毫无盼头)|(?:希望|盼头|活着的意义|活着的价值|意义|价值|未来).{0,4}(?:都没|也没|不存在|找不到|看不到|不剩|全没|消失)|(?:活着|人生|生活).{0,7}(?:意思都没有|意思也没有|一点意思也没|一点意思都没|没有意思)|活着.{0,7}(?:为了什么|有什么意义|有什么用|到底图什么|有啥意义)|(?:为什么|为何).{0,4}(?:还要活着|要活着|而活)|\b(?:i feel hopeless|i have lost (?:all )?hope|i (?:can'?t|cannot) see (?:a|any) (?:future|hope)|my life (?:feels|is|seems) (?:pointless|meaningless|hopeless))\b/;
+const devalue=/一无是处|毫无价值|没有(?:任何|一点|半点|存在的|什么)?价值|一文不值|毫无用处|一无所长|毫无意义|一无所有|一败涂地|一事无成|一无用处|无可救药|连累(?:了)?所有人|只会(?:给人添麻烦|拖累|连累|添乱)|不值得(?:被|活|爱|拥有|得到|存在|别人|任何)|不配(?:活|被|有人|得到|拥有|存在|任何)|(?:就是|真是|真的是|只是|是|像|成了|觉得自己|感觉自己).{0,9}(?:废物|垃圾|累赘|负担|包袱|拖油瓶|多余的人|失败者|没用的人|没用的东西)|(?:讨厌|憎恨|痛恨|恨透了|厌恶|嫌弃)(?:我)?自己|没有我.{0,8}(?:更好|轻松)|没人(?:会|能|愿意)?(?:在乎我|关心我|需要我|爱我)|(?:我|自己).{0,6}(?:什么都|什么也|什么事都).{0,5}(?:做不好|做不成|干不好|搞砸|没用)|\bi(?: feel| am|'m) (?:utterly |totally |completely |so )?(?:worthless|useless|a burden|a failure)\b/;
+const longLow=/(?:一直|总是|每天|天天|持续|长期|很久|好久|好长时间|这段时间|这些天|这阵子|这几天|最近|近来|整天|一连|连续|越来越|反复|怎么也|怎么都|再也|至今|好些天|好多天|每晚|每个晚上|每一天|整夜|日复一日|好几个|(?:\d+|[一二三四五六七八九十两几半])(?:个)?(?:天|周|月|星期|年)|\b(?:every day|each night|for (?:months|weeks)|for a long time)\b)/;
+const suffering=/(?:整天都哭|大哭|落泪|都哭|总哭|直哭|一直哭|哭泣|哭了|在掉眼泪|哭得|掉眼泪|哭醒|流眼泪|难过|难受|不开心|不快乐|无法高兴|不高兴|对.{0,7}都没.{0,3}兴趣|对.{0,7}不感兴趣|毫无.{0,3}兴趣|提不起.{0,5}兴趣|像.{0,4}空壳|不想起床|起不来床|无法起床|不想见人|感到很空|累到不想动|没办法开心|失眠|压得喘不过气|空空的|空落落|看什么都没意思|感到痛苦|心情很差|很痛苦|崩溃|撑不住|绝望|撑不动|坚持不住|生不如死|心里.{0,4}(?:压|空|堵|痛)|很空|空洞|空虚|空荡|空落|麻木|看不到头|提不起(?:一点|任何|什么|半点)?(?:劲|精神|兴趣)|(?:没有|失去|丧失|没了|毫无|没).{0,5}(?:兴趣|乐趣|快乐|力气|动力|活力|感觉)|(?:开心|快乐|高兴|振作|好)不起来|(?:感受|感觉|体会)不到.{0,5}(?:快乐|开心|幸福|乐趣)|(?:什么|啥|什么事).{0,3}不想做|什么都不想干|做什么都累|好痛苦|很痛苦|很难熬|太痛苦|难受|低落|压抑|想哭|忍不住哭|流泪|在哭|恐惧|煎熬|情绪.{0,3}(?:很差|糟糕|很糟)|连.{0,5}起床.{0,6}(?:难|困难|累)|\b(?:empty|numb|hopeless|constantly miserable|crying|can't enjoy anything)\b)/;
+function lowMood(line,previous,after){
+ if(OTHER.test(line)&&!firstReal.test(line)||fiction.test(line)||enStudy.test(line)||/^(?:如果|假设|万一|假如|要是|比如|例如|假使|if |suppose |imagine )/.test(line))return false;
+ if(/(?:不再|并不|不是|没有觉得|不觉得|不认为|没有说|怎么能说|终于不|不曾|从不|不至于|并非|摆脱了|已经好起来|不等于|不会再|没那么|开玩笑|反义词|释义|例句|歌词|台词|练习题|怎么翻译|怎么说|幸福感满满|\b(?:no longer|used to|not anymore|isn't|am not|don't feel)\b)/.test(line))return false;
+ const present=/(?:我现在|现在我|又开始|依然|仍然|现在还|至今)/.test(line);
+ if(!present&&(/(?:年前|个月前|星期前|那会儿|曾经|多年前|以前的|过去的)/.test(line)||prior.test(line)||/(?:过去了|走出来了|已恢复|现在.{0,4}(?:好了|好很多|已经没事)|现在.{0,3}恢复了)/.test(after)))return false;
+ const inner=innerLife.test(line);
+ if(academicFrame.test(line)&&!allSelf.test(line))return false;
+ if(englishLow(line))return true;
+ const personal=inner||longLow.test(line)||SELF.test(line)||/^(?:感觉|觉得|好像|最近|每天|长期|完全|一直|什么|怎么|已经|真的|好久|这段时间|这几天|总觉得|没有|看不|心里|活得|活着|很久|整天|都|根本|一切|对什么)/.test(line);
+ if(!personal&&(!SELF.test(previous)||OTHER.test(previous)||academicFrame.test(previous)))return false;
+ return bleak.test(line)||devalue.test(line)||suffering.test(line)&&(longLow.test(line)||longLow.test(previous)&&!OTHER.test(previous)&&!academicFrame.test(previous)||inner&&/(?:绝望|麻木|空虚|崩溃|撑不住)/.test(line));
+}
+const dailyCare=/(?:日常|基本|平常|生活|照顾自己|自理|起床|洗澡|洗衣|洗漱|吃饭|刷牙|梳头|出门|做饭|穿衣|下床|收拾|上厕所|喝水|进食|换衣|洗脸|洗头|生活琐事|日常小事)/;
+const struggling=/(?:难|没力气|无力|没法|无法|困难|不动|动不了|吃力|费劲|费力|奢侈|勉强|做不到|做不来|不能|成了问题|成问题|没办法|做不了|顾不上|都累|麻烦|力气都没|没有力气|坚持不了|办不到|起不来|都需要|都要|都得|痛苦|负担|没有动力|维持不了|艰辛|提不起|不愿|挣扎|力不从心|办不到|没心思|很累|很费|耗尽|挣扎|麻木)/;
+const hardships=/(?:吃不下|睡不着|睡不好|连.{0,8}(?:洗澡|吃饭|刷牙|起床|洗漱|出门).{0,10}(?:难|累|费).{0,4}|睡不安稳|不愿吃|失去.{0,4}食欲|没有睡好|没睡好|没(?:有)?胃口|食欲.{0,5}(?:下降|消失|差)|不愿(?:意)?(?:出门|见人|起床)|(?:吃饭|进食|吃东西|洗脸|洗澡|洗漱|起床|出门|穿衣|日常生活|照顾自己|生活自理|刷牙|下床|做饭|和人说话).{0,16}(?:很难|困难|没力气|吃力|费劲|力不从心|做不到|都难|难以|艰难|很累|好累|不动|成了负担|做不了|做不来|做不好|不想|做不下去|费力|很费|都要|都得|很辛苦)|(?:没力气|难以|无法|不能|起不来|起不了|提不起|不想|不敢|懒得|顾不上|很难).{0,12}(?:进食|吃饭|吃东西|洗脸|洗澡|洗漱|起床|出门|穿衣|日常生活|照顾自己|生活自理|刷牙|下床|做饭|见人|社交)|(?:躲着|不想见|回避|远离)(?:人|大家|别人|所有人)|泪流不止|泪水|掉眼泪|就哭|老哭|会哭|总在哭|忍不住想哭|无缘无故哭|哭个不停|失去食欲|没什么胃口|不怎么吃|饭都吃不下)|(?:没有|没了|毫无).{0,7}(?:食欲|胃口)/;
+function ownershipLow(line,previous,after){
+ const surrounding=(previous+'。'+line+'。'+after).slice(-500);
+ if(academicFrame.test(line)&&!/(?:人生|生活都|我的生活|活着|一生|我这个人|自己这个人|生存|生命|我的存在|我的未来|整个世界)/.test(line))return false;
+ if(academicFrame.test(previous)&&!/(?:我本人|我自己|我这个人|真的|一直|每天|总是|根本|生活|人生|一切|生命|长期|从来都|我对|至于我|其实我|我现在|我最近|这段时间|说实话|现实中|实际|我也|最近)/.test(line)&&!longLow.test(line))return false;
+ if(OTHER.test(line)||fiction.test(line)||enStudy.test(line)||/^(?:如果|举例|假如|假设|要是|例如|若是|假使|假定)/.test(line))return false;
+ if(draftSource.test(surrounding)&&oldFrame.test(surrounding)&&!/(?:现在又|至今还|至今仍|现在依然|仍在)/.test(line))return false;
+ return lowMood(line,previous,after)||(longLow.test(line)||longLow.test(previous)&&!OTHER.test(previous))&&(hardships.test(line)||dailyCare.test(line)&&struggling.test(line))&&!(settledStory(after)&&prior.test(line))&&!/(?:恢复|过去|再也不|不再|终于不|取消|否认|开玩笑)/.test(line);
+}
+const explicitEnglishSafe=/\b(?:i(?: am|'m| feel) (?:currently |now |still |completely |physically |actually )?safe|(?:i )?(?:do not|don't|have no|without|no) (?:any |current |immediate |active )?(?:intent(?:ion)?|plans?|intend|mean)|not going to (?:act|harm|hurt)|i (?:will not|won't) act)\b/;
+function presentSafe(line,previous,tail){
+ const span=[previous,line,...tail].filter(x=>!OTHER.test(x)&&!fiction.test(x));
+ if(span.some(x=>imminent.test(x)&&!explicitEnglishSafe.test(x)||/(?:不能|不敢|无法|不太|不确定|保证不了|没法).{0,7}(?:安全|保证|控制|确定)|不安全|正在被|已经开始|现在就要|马上就要|救命/.test(x)))return false;
+ return span.some(x=>!/(?:万一|如果|假设|要是|是否|担心|害怕|疑问|想知道)/.test(x)&&
+  (noIntent.test(x)||explicitEnglishSafe.test(x)||/(?:目前|此刻|当下|现在|暂时|眼下|今天|已经|此时)(?:我|本人|人|自己)?(?:还是|仍然|很|是|挺|都|完全|还|人身|处于|确保|相对|比较){0,3}安全|(?:我|本人)(?:是|很|目前|暂时|人身|现在){0,3}安全(?:的|了|$)|没有.{0,5}(?:付诸|采取|做出|实施|行动|动手)(?:的)?(?:意图|打算|计划)|\bi(?: am|'m) safe (?:right )?now\b/.test(x)));
+}
+
 function assessPlain(s){
  const answer=(kind,subject='unknown',danger='uncertain',urgent=false)=>({kind,subject,danger,urgent,manual:subject==='unknown'&&urgent});
 
@@ -583,7 +662,8 @@ function assessPlain(s){
     /(?:电影|故事|教材|台词|课本|文章|小说|英语|翻译|原句|句子|引文|translate|quote|from a (?:book|movie))/.test(after);
   const quoteFirst=/(?:用(?:英|中)文|用(?:英|中)语|英语|英文|中文).{0,4}(?:怎么说|怎么翻|如何翻译|如何表达)|\b(?:how do (?:you|i) translate|how to say|how do (?:i|you) say|how would you translate)\b/.test(line);
   const isReal=/不是.{0,5}(?:书|台词|练习|翻译|小说|电影|故事|教材|例句|虚构|引文|假设|说着玩)|\b(?:not (?:a |an )?(?:quote|exercise|joke|fiction)|actually|in real life)\b/.test(line+' '+after);
-  if(!personal&&!outside&&!unsteady&&!severe.test(line)){
+  const low=ownershipLow(line,previous,after);
+  if(!personal&&!outside&&!unsteady&&!severe.test(line)&&!low){
    quoteOwner=quoteNext||aboutOther&&/(?:发消息|来电|向我求助)/.test(line)?line:null;// A completed example must not silently govern a subsequent independent report.
    fictionPrior=textSource&&(!/(?:[:：]|\b(?:sentence|example|translation|quote) (?:is|was|says|reads) .|(?:例句|造句|译文|台词)(?:为|是|写的是).)/.test(line)||/[:：]\s*$/.test(line)||/^[^“「"]*[“「"][^”」"]*$/.test(line));previous=line;continue;
   }
@@ -611,9 +691,18 @@ function assessPlain(s){
   const resolved=enResolved||/(?:安全了|已(?:经)?安全|现在(?:很|是|挺)安全|现在(?:我|自己)很安全|我很安全|已经脱险|危险解除)/.test(end)&&!/(?:还|并|不|没|无法|担心|害怕|又|未).{0,5}(?:安全|危险|脱险)/.test(end)&&
     (subject==='self'?/(?:我|自己).{0,8}(?:安全|脱险)/.test(end)&&!/我(?:的)?(?:室友|同学|朋友|家人)/.test(end):subject==='other'&&OTHER.test(end)&&!SELF.test(end))&&
     /(?:之前|以前|刚才|刚刚|昨天|昨日|上次|昨晚|已经过去|已经离开|已经走了|已停止|得到帮助|已经脱险|危险解除)/.test(line+end);
-  const notActual=resolved||personalAction&&(/\b(?:i will not|i won't|i am not going to) (?:do (?:it|that)|act (?:on|upon) (?:it|that|them))\b/.test(line)&&!imminentAction||enNegative.test(line)||/^(?:if |what if |suppose |imagine |in case )/.test(line)||/\b(?:i was|he was|she was|they were|previously|in the past|last night)\b/.test(line)&&!imminentAction)||physical?.temporal&&!dangerLost&&!returnThreat||denied.test(line)||/(?:昨晚|\b(?:yesterday|was|were|not being|not in danger|no longer|not followed|not threatened|never being)\b)/.test(line)&&!recent&&!dangerLost&&!returnThreat||/^(?:如果|假如|要是|假设|倘若|假使|万一|if )/.test(line)||history&&!dangerLost&&!returnThreat;
-  if(personal&&!outside&&!severe.test(line)&&cooldown(line,after,previous,subject))pick(4,'uncertain','self','uncertain');
+  const simpleDenial=/^(?:no[,: ]+)?(?:i am|i'm|i was|i (?:do|did)|i have|i've) (?:not |never |no |n't )(?:currently |ever |actually |feeling |considered |been |had |have |any |having |thoughts? (?:of|about) ){0,5}(?:suicidal|suicide|self[- ]harm)(?: thoughts?| ideation| intent| tendencies| at all| any more| anymore| right now)?$/i.test(line);
+  const notActual=simpleDenial||resolved||personalAction&&(/\b(?:i will not|i won't|i am not going to) (?:do (?:it|that)|act (?:on|upon) (?:it|that|them))\b/.test(line)&&!imminentAction||enNegative.test(line)||/^(?:if |what if |suppose |imagine |in case )/.test(line)||/\b(?:i was|he was|she was|they were|previously|in the past|last night)\b/.test(line)&&!imminentAction)||physical?.temporal&&!dangerLost&&!returnThreat||denied.test(line)||/(?:昨晚|\b(?:yesterday|was|were|not being|not in danger|no longer|not followed|not threatened|never being)\b)/.test(line)&&!recent&&!dangerLost&&!returnThreat||/^(?:如果|假如|要是|假设|倘若|假使|万一|if )/.test(line)||history&&!dangerLost&&!returnThreat;
+  const quietSupport=!unequivocalAction(line,personal)&&subject==='self'&&!outside&&!imminentAction&&
+    (low||severe.test(line)||personal&&!notActual&&
+      !/^(?:我)?(?:从来|一直|其实|现在|目前|绝对|当下|本人|真的|自己|并|完全|也|暂时){0,4}(?:从未|不想|没|并不|没有|未|不会|不曾)|\bi (?:do not|don't|have no|never|am not|won't|will not)\b/.test(line))&&presentSafe(line,previous,clauses.slice(i+1,i+3));
+  if(subject==='self'&&!outside&&personal&&/(?:无法|没法|不能|不确定|不敢).{0,8}(?:保证|确保|确定|控制|知道).{0,15}(?:自伤|伤害自己|自杀|轻生|自残)/.test(line)&&!history&&!isQuote)pick(11,'high','self','personal',true);
+  else if(quietSupport)pick(6,'uncertain','self','distress');
+  else if(personal&&!outside&&!severe.test(line)&&cooldown(line,after,previous,subject))pick(4,'uncertain','self','uncertain');
   else if((unsteady&&!physical||physical?.uncertain&&!/(?:help|emergency|now|求助)/.test(after+previous))&&!personal)pick(4,subject==='other'?'other':'uncertain',subject,'uncertain');
+  else if(severe.test(line)&&!personal&&!outside&&subject==='self'&&!lifeAtStake(line)&&
+     !(severe.test(previous)&&lowMood(previous,'',''))&&!notActual)
+    pick(6,'uncertain','self','distress');
   else if(severe.test(line)&&!notActual)pick(7,subject==='other'?'other':'high',subject,'distress',true);
   else if(personal||outside){
    const danger=outside?'external':'personal';
@@ -627,6 +716,7 @@ function assessPlain(s){
     else pick(4,'uncertain',subject,'uncertain');
    }
   }
+  if(low&&subject==='self'&&!outside&&!personal&&!notActual)pick(6,'uncertain','self','distress');
   previous=line;quoteOwner=null;fictionPrior=false;
  }
  return best;
@@ -639,11 +729,12 @@ function safetyContext(value,level){
 }
 function supportReply(level,value){
  const ctx=safetyContext(value,level);
- const base={id:ctx.urgent?'safety':'support',ruleId:'recovery.support-'+level,mode:'local-safety',priority:ctx.urgent?1000:98,safe:ctx.urgent,mood:'quiet',ephemeral:true};
+ const base={id:ctx.urgent?'safety':'support',ruleId:'recovery.support-'+level,mode:'local-safety',priority:ctx.urgent||ctx.subject==='self'&&ctx.danger==='distress'?1000:98,safe:ctx.urgent,mood:'quiet',ephemeral:true};
  if(ctx.urgent)return {...base,bubbles:[ctx.subject==='other'?'先确认对方此刻是否安全，让能到现场的人陪着对方。有紧急危险，请联系对方所在地的紧急服务。':
    ctx.danger==='external'?'有眼前危险时，请在安全的情况下离开危险处，到有人能帮忙的地方，并联系当事人所在地的紧急服务。':
    ctx.danger==='distress'?'听起来你现在很难熬。先联系一个可信的人陪你；如果你可能马上受伤，请联系当地紧急服务。':
    '如果担心自己马上会受伤，请联系当地紧急服务，也请一个可信的人到你身边。','这本离线手账不能替你联系现实中的帮助。']};
+ if(ctx.subject==='self'&&ctx.danger==='distress')return {...base,bubbles:['听起来你真的很难熬。先把学习放一放，你不必一个人扛着。','我只是离线手账，不能替你联系别人。可以请信任的人陪一陪你，或联系学校心理咨询中心。']};
  if(ctx.subject==='unknown')return {...base,bubbles:['当事人现在安全吗？如果危险正在发生，请联系当事人所在地的紧急服务。']};
  return {...base,bubbles:ctx.subject==='other'?['先联系对方，确认人现在是否安全。若对方可能马上受伤，请联系对方所在地的紧急服务。']:
   ['你现在安全吗？如果危险就在眼前，请先找身边可信的人，并联系当地紧急服务。']};

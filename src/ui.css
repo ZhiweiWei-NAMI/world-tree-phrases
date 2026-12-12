@@ -458,3 +458,157 @@ body[data-motion=on] #seed-recall svg path:not(:first-child){transform-box:view-
 @media(min-width:761px){
  .journal-spread{--sun:linear-gradient(123deg,transparent 7.0699cqw,var(--daybeam) 7.5413cqw 16.4965cqw,transparent 17.0857cqw 19.0888cqw,var(--daybeam) 19.678cqw 34.1713cqw,transparent 34.7605cqw 37.7063cqw,var(--daybeam) 38.1776cqw 44.7762cqw,transparent 45.2476cqw);background-repeat:no-repeat,repeat-y,repeat-y,repeat;background-size:100% 100cqw,100% 35.0213px,100% 21.0032px,1px 96px}
 }
+
+
+/* 舞台不加一行；纸雕剪影给首屏，三维由用户开启。 */
+.greenhouse .world-home{position:relative;isolation:isolate;width:100%;aspect-ratio:560/354;border-radius:23px 23px 13px 13px;overflow:hidden;background:#dbead2;box-shadow:0 2px 0 #fff6e899,0 5px 0 #ba8b638c,0 7px 1px #84604665,0 18px 18px -12px #5835185c}
+.world-paper-art{position:absolute;inset:0;width:100%;height:100%;display:block}
+.world-stage-art{display:none}
+[data-stage="0"] .world-stage-art[data-tree-stage="0"],[data-stage="1"] .world-stage-art[data-tree-stage="1"],[data-stage="2"] .world-stage-art[data-tree-stage="2"],[data-stage="3"] .world-stage-art[data-tree-stage="3"],[data-stage="4"] .world-stage-art[data-tree-stage="4"]{display:inline}
+body[data-time=evening] .world-sky-start{stop-color:#dcc8db}body[data-time=evening] .world-sky-end{stop-color:#ffe0ba}
+body[data-time=night] .world-sky-start{stop-color:#304a58}body[data-time=night] .world-sky-end{stop-color:#a6a789}
+.world-home-live,.world-static,.world-three{position:absolute;inset:0;overflow:hidden}
+.world-home-live,.world-three{touch-action:pan-y}
+.world-home[data-mode=webgl]>.world-paper-art{visibility:hidden}
+.world-home .world-tree-hit{position:absolute;z-index:1;inset:0;border-radius:inherit;color:#284b39;background:transparent;border:0;width:100%;height:100%;cursor:zoom-in}
+.world-tree-hit span{position:absolute;right:11px;top:11px;display:grid;min-height:44px;place-items:center;border-radius:999px;padding:0 13px;color:#254a36;background:#fff6dfed;font-size:13px;font-weight:700;border:1px solid #d5c691;box-shadow:0 3px 0 #47633d25;white-space:nowrap}
+.world-home[data-mode=webgl] .world-tree-hit{top:8px;right:8px;left:auto;bottom:auto;width:96px;height:50px;border-radius:999px}
+.world-home[data-mode=webgl] .world-tree-hit span{top:0;right:0}
+.world-home .world-tree-talk,.world-home .world-tree-spin{position:absolute;z-index:2;bottom:10px;min-height:44px;padding:7px 12px;border-radius:15px;border:1px solid #cfbf8a;background:#fff7dedf;color:#254a36;font:700 13px/1.2 var(--sans);box-shadow:0 3px 0 #58623a4d;white-space:nowrap}
+.world-home .world-tree-talk{right:11px}
+.world-home .world-tree-spin{right:141px}
+.world-tree-home-count{position:absolute;left:10px;bottom:13px;z-index:2;max-width:calc(100% - 136px);padding:3px 8px;border-radius:999px;color:#254a36;background:#ffffeddb;font:700 12px/1.4 var(--sans);pointer-events:none}
+.greenhouse #pet-art.world-help-mascot{position:absolute;inset:auto auto 36px 8%;z-index:2;width:21%;max-width:99px;box-shadow:none;border-radius:0;pointer-events:none;overflow:visible}
+#pet-art.world-help-mascot .window-print{aspect-ratio:1;height:auto;background:none;box-shadow:none;overflow:visible;border:0}
+#pet-art.world-help-mascot .window-print:after,#pet-art.world-help-mascot .window-print:before,#pet-art.world-help-mascot .scene-sky,#pet-art.world-help-mascot .scene-hills,#pet-art.world-help-mascot .scene-oak,#pet-art.world-help-mascot canvas,#pet-art.world-help-mascot .garden-row,#pet-art.world-help-mascot .outer-plank,#pet-art.world-help-mascot .scene-item,#pet-art.world-help-mascot .scene-shelf{display:none}
+#pet-art.world-help-mascot .scene-keeper{inset:0}
+#pet-art.world-help-mascot .scene-keeper svg{left:0;top:0;height:auto;width:100%;filter:drop-shadow(0 3px 0 #46583862)}
+#pet-art.world-help-mascot .stage-fallback{display:none}
+.world-home button:focus-visible,.world-dialog button:focus-visible,.world-leaf-dialog button:focus-visible{outline:3px solid #315a45;outline-offset:-3px}
+.world-dialog{width:min(880px,calc(100vw - 24px));max-width:none;max-height:min(860px,calc(100dvh - 24px));overflow:auto;padding:clamp(11px,3vw,25px);border-radius:25px;background:var(--notepaper)}
+.world-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.world-dialog-head h2{font:750 clamp(24px,4vw,38px)/1.05 var(--serif);color:var(--leaf);margin:2px 0 0}
+.world-kicker{font-size:11px;color:var(--dim);letter-spacing:.15em}
+.world-dialog-actions{display:flex;gap:6px;flex-wrap:wrap}
+.world-dialog .world-dialog-actions button,.world-dialog .world-leaf-list button,.world-leaf-dialog button{min-height:44px}
+.world-dialog-body{max-height:calc(100dvh - 137px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:2px 4px 6px 1px}
+#world-tree-about{font-size:13px;color:var(--dim);line-height:1.55;margin-bottom:8px}
+.world-layout{display:grid;grid-template-columns:minmax(0,7fr) minmax(160px,3fr);gap:clamp(10px,2vw,23px);min-width:0}
+.world-picture{position:relative;min-width:0;overflow:hidden;isolation:isolate;aspect-ratio:4/3;border-radius:19px;background:#dbead2;border:1px solid #b9bb84}
+.world-leaf-section h3{font:700 19px/1.2 var(--serif);color:var(--leaf);margin:8px 0}
+.world-leaf-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(76px,100%),1fr));gap:5px;margin-top:8px}
+.world-leaf-list button{line-height:1.3;overflow-wrap:anywhere;text-align:left}
+.world-leaf-dialog{padding:20px;max-width:min(395px,calc(100vw - 24px))}
+.world-leaf-dialog h2{overflow-wrap:anywhere;line-height:1.15;font-family:var(--serif)}
+.world-leaf-dialog p{line-height:1.55;white-space:pre-wrap;margin:7px 0 8px}
+#world-tree-chat-slot:empty{display:none}
+#world-tree-chat-slot .letters{margin:14px 0 6px;padding:12px;background:var(--paper);border:1px solid var(--rule);border-radius:14px;box-shadow:none}
+#world-tree-chat-slot #chat-feed{max-height:min(150px,36dvh)}
+#world-tree-chat-slot .letters .goto-book{display:inline-flex;justify-self:start}
+.world-chat-spacer{visibility:hidden;box-shadow:none!important;min-height:0}
+@media(min-width:761px){.greenhouse .world-home{border-radius:26px 0 16px 10px}}
+@media(max-width:760px){.greenhouse .world-home{aspect-ratio:1.93;border-radius:19px 19px 9px 9px}.world-dialog .world-layout{grid-template-columns:minmax(0,1fr)}.world-picture{aspect-ratio:16/10}.world-dialog-body{max-height:calc(100dvh - 145px)}}
+@media(max-width:370px){.greenhouse .world-home{aspect-ratio:auto;height:clamp(146px,calc(45vw + 5px),166px)}}
+@media(min-width:500px) and (max-height:430px) and (orientation:landscape){
+ .greenhouse .world-home{aspect-ratio:560/354;border-radius:16px 16px 9px 9px}
+ .world-tree-hit span{right:5px;top:5px;min-height:44px;font-size:11px;padding:0 7px}
+ .world-home .world-tree-talk{right:5px;bottom:5px;font-size:11px;padding:3px 6px}
+ .world-tree-home-count{left:4px;bottom:5px;font-size:9px;padding:2px 4px;max-width:calc(100% - 94px)}
+ .greenhouse #pet-art.world-help-mascot{bottom:26px}
+ .world-dialog .world-layout{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .world-dialog-body{max-height:calc(100dvh - 93px)}
+}
+
+
+#pet-art.world-help-mascot .scene-desk{display:none}
+#world-tree-title:focus-visible{outline-offset:3px}
+
+.letters[data-tree-return=true] .goto-book{display:inline-flex;justify-self:start}
+/* Three fills its caller's fixed opening. The demo's viewport-relative height is not valid inside the page. */
+:is(.world-home-live,.world-three)>.xy-tree-stage{height:100%;min-height:0;border:0;border-radius:inherit;box-shadow:none}
+#world-tree-about{margin-bottom:5px}
+@media(max-width:760px) and (orientation:portrait){
+ .world-kicker{display:none}
+ .world-dialog .world-picture{aspect-ratio:auto;height:clamp(180px,calc(62.5vw - 7px),310px)}
+}
+@media(min-width:500px) and (max-height:430px) and (orientation:landscape){
+ .world-kicker{display:none}
+ .world-dialog-head{margin-bottom:5px}
+ #world-tree-about{line-height:1.3}
+ .world-dialog .world-picture{aspect-ratio:auto;height:clamp(132px,55dvh,245px)}
+}
+
+.xy-tree-stage{
+ position:relative; isolation:isolate; overflow:hidden; width:100%; height:clamp(230px,61vh,540px);height:clamp(230px,61svh,540px);
+ border:1px solid #bdb98e;border-radius:21px 17px 23px 15px;
+ background:
+ radial-gradient(ellipse at 20% 31%,#fff1bda1,transparent 39%),
+ radial-gradient(ellipse at 92% 90%,#a8d2becc,transparent 44%),
+ linear-gradient(172deg,#f8eed2 0%,#dce8c9 57%,#c5ded0 100%);
+ box-shadow:inset 0 4px 0 #fffff87d,inset 0 0 33px #8d8d5141,0 4px 0 #e4dbc5; 
+ touch-action:pan-y; user-select:none; outline-offset:4px;
+}
+.xy-tree-stage:before{
+ content:"";position:absolute; inset:3.2%; z-index:-1; border:1px solid #fffde97a; border-radius:inherit;
+ background-image:radial-gradient(#6b805d2a .65px,transparent .82px);background-size:12px 12px;pointer-events:none;
+ mask-image:linear-gradient(#000 10%,transparent 70%);
+}
+.xy-tree-stage:after{
+ content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+ background:linear-gradient(110deg,#fff5d530,transparent 28% 79%,#4173590e);
+}
+.xy-tree-world,.xy-tree-flat,.xy-tree-pins{position:absolute;inset:0;width:100%;height:100%;display:block}
+.xy-tree-flat svg{width:100%;height:100%;display:block}
+.xy-tree-stage [hidden],.xy-tree-mode:empty{display:none!important}
+.xy-tree-stage[data-renderer=webgl]{cursor:grab}
+.xy-tree-stage[data-turning=true]{cursor:grabbing}
+.xy-tree-pins{pointer-events:none;z-index:2}
+.xy-tree-word{
+ position:absolute;transform:translate(-50%,-50%);border:0;
+ border-radius:50%;display:grid;place-content:center;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;
+ background:transparent;color:#4e7658;pointer-events:auto;
+}
+.xy-tree-word svg{position:relative;z-index:1;display:block}
+.xy-tree-word:before{content:'';position:absolute;inset:11px;border:1px solid #6f9165;border-radius:50%;background:#fff9e8ea;box-shadow:0 2px 5px #344a3741}
+.xy-tree-stage .xy-tree-word:is(:hover,:active):not(:disabled){transform:translate(-50%,-50%);background:transparent}
+.xy-tree-word:focus-visible,.xy-tree-stage:focus-visible{outline:3px solid #255c44}
+.xy-tree-word:hover:before,.xy-tree-word:active:before{background:#d7efcf;color:#224d39}
+.xy-tree-mode{position:absolute;bottom:10px;left:12px;font:600 12px system-ui,sans-serif;color:#395b4b;background:#fffdf0d6;border:1px solid #b3bea1;border-radius:999px;padding:4px 7px}
+@media(max-height:480px) and (orientation:landscape){.xy-tree-stage{height:clamp(175px,65svh,330px)}}
+@media(max-width:600px) and (orientation:portrait){.xy-tree-stage{height:clamp(230px,46svh,390px)}}
+
+
+/* Independent first-viewport 3D experiment; don't hide paper before a real WebGL draw. */
+.world-home[data-preview=pending] .world-home-live{opacity:0;pointer-events:none}
+.world-home .world-home-live{transition:opacity .18s ease}
+@media(hover:none), (pointer:coarse){
+ .world-home[data-mode=webgl] .world-tree-hit{inset:0;width:100%;height:100%;border-radius:inherit}
+ .world-home[data-mode=webgl] .world-tree-hit span{right:11px;top:11px}
+}
+@media(max-height:430px) and (orientation:landscape) and (pointer:coarse){
+ .world-home[data-mode=webgl] .world-tree-hit span{right:5px;top:5px}
+}
+@media(prefers-reduced-motion:reduce){.world-home .world-home-live{transition:none}}
+
+
+/* Canvas-sized link; only the distinct visible pill changes on hover. */
+.world-home button.world-tree-hit:hover:not(:disabled){background:transparent}
+.world-home button.world-tree-hit:active{transform:none}
+.world-home button.world-tree-hit:hover span{background:#fffbe8}
+
+@media(max-width:370px){
+ .world-dialog .world-dialog-actions button{padding:6px 8px;font-size:12px;white-space:nowrap}
+}
+/* Keep the button's layout and visible chip fixed; only switch which plane receives the mouse. */
+.world-home[data-mode=webgl] .world-tree-hit{inset:0;width:100%;height:100%;border-radius:inherit;pointer-events:none}
+.world-home[data-mode=webgl] .world-tree-hit span{top:11px;right:11px;pointer-events:auto}
+@media(hover:none),(pointer:coarse){.world-home[data-mode=webgl] .world-tree-hit{pointer-events:auto}}
+@media(max-height:430px) and (orientation:landscape){.world-home[data-mode=webgl] .world-tree-hit span{top:5px;right:5px}}
+/* The opaque ready render covers its paper backdrop; keep that backdrop under the fade. */
+.world-home[data-mode=webgl]>.world-paper-art{visibility:visible}
+
+/* The true writer notice must not reflow the play surface, also at 200% zoom. */
+#storage-notice{position:absolute;inset:auto auto auto calc(var(--gutter) + 10px);transform:translateY(51px);width:max-content;max-width:min(414px,calc(100vw - var(--gutter) - var(--gutter) - 20px));max-height:35dvh;overflow:auto;z-index:6;margin:0;padding:6px 10px;font:650 13px/1.45 var(--sans);border:1px solid var(--rule);box-shadow:0 3px 14px var(--dust)}
+@media(min-width:500px) and (max-height:430px) and (orientation:landscape){#storage-notice{transform:translateY(31px);max-width:calc((100vw - 42px)*.39);font-size:12px;padding:4px 6px}}
+/* Real glyph metrics, no invented starting word. Once the first synchronous paint completes these reserve nothing. */
+body[data-xy-loading] :is(#word,#word-tag,#word-index,#ipa):empty:before{content:'\00a0';visibility:hidden}

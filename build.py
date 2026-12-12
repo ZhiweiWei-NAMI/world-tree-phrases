@@ -44,7 +44,9 @@ def contents():
 
 def build():
     app = "\n;\n".join(read("src/" + p + ".js") for p in ("early", "fsrs", "core", "audio-fx", "ui"))
-    js = {"offline": read("src/offline-runtime.js"), "visual": read("src/stage.js"), "app": app}
+    tree = subprocess.check_output(["node", "tools/tree.cjs"], cwd=ROOT).decode("utf-8")
+    stage = read("src/stage.js") + "\n;\n" + tree + "\n"
+    js = {"offline": read("src/offline-runtime.js"), "visual": stage, "app": app}
     css = read("src/stage.css") + "\n" + read("src/ui.css")
     run = subprocess.run(["node", "tools/minify.cjs"], cwd=ROOT, check=True,
                          input=encode(dict(js=js, css=css)).encode(), stdout=subprocess.PIPE)

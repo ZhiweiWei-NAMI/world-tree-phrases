@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#faf6ed">
-<title>小芽手账 · 窗边的英语练习簿</title>
+<title>小芽手账 · 世界树英语练习簿</title>
 <!-- INLINE_STYLE -->
 </head>
-<body data-time="morning">
+<body data-time="morning" data-xy-loading="true">
 <a href="#leaves" class="skip-link">跳到手账</a>
 <div class="journal-frame">
  <header class="folio-header">
@@ -16,13 +16,67 @@
    <div><h1>小芽手账</h1><span lang="en">SPROUT JOURNAL</span></div>
   </div>
   <time class="date-slip" id="paper-date"><strong id="date-label"></strong><span id="weekday"></span></time>
-  <nav class="mast-tools" aria-label="手账工具"><a href="#companion" class="goto-window">窗边</a><button id="settings-open">偏好与备份</button></nav>
+  <nav class="mast-tools" aria-label="手账工具"><a href="#companion" class="goto-window">世界树对话</a><button id="settings-open">偏好与备份</button></nav>
  </header>
  <p class="callout" role="status" id="storage-notice" hidden></p>
  <main class="journal-spread">
   <section class="greenhouse" aria-labelledby="desk-title">
-   <div class="window-title"><h2 id="desk-title">小芽的窗边</h2><span id="period-tag"></span></div>
-   <div id="pet-art"><div class="stage-fallback" aria-hidden="true"></div></div>
+   <div class="window-title"><h2 id="desk-title">世界树</h2><span id="period-tag"></span></div>
+   <div class="world-home" id="world-tree-home" data-stage="0" data-total="0">
+ <svg class="world-paper-art" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+   <linearGradient id="wt-sky" x2="0" y2="1"><stop class="world-sky-start" stop-color="#d8f0dc"/><stop class="world-sky-end" offset="1" stop-color="#fff1ce"/></linearGradient>
+   <linearGradient id="wt-land" x2="0" y2="1"><stop stop-color="#90b682"/><stop offset="1" stop-color="#d5cb9a"/></linearGradient>
+   <filter id="wt-shadow"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#594936" flood-opacity=".24"/></filter>
+  </defs>
+  <rect width="480" height="300" fill="url(#wt-sky)"/>
+  <circle cx="376" cy="63" r="29" fill="#fff1b7" class="world-paper-sun"/>
+  <path d="M0 160Q70 81 146 151Q222 93 292 158Q375 97 480 145V300H0Z" fill="#a9c99c"/>
+  <path d="M0 185Q73 120 162 180Q280 121 343 175Q427 129 480 177V300H0Z" fill="#c6d5a7"/>
+  <path d="M0 225Q117 166 247 222Q364 171 480 225V300H0Z" fill="url(#wt-land)"/>
+  <ellipse cx="244" cy="253" rx="149" ry="24" fill="#557657" opacity=".24"/>
+  <ellipse cx="241" cy="243" rx="115" ry="20" fill="#a6b987"/>
+  <path d="M101 71q17-19 35 0m-22 10q16-13 32 0m251 44q13-12 24 1" fill="none" stroke="#fff9de" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+  <g class="world-stage-art" data-tree-stage="0" filter="url(#wt-shadow)">
+   <path d="M198 247q26-16 58-9l24 12q-41 12-82-3Z" fill="#c49a6c"/>
+   <path d="M239 239q6-43 6-70m-4 45q-20-17-33-32m35 19q19-17 27-34" fill="none" stroke="#647640" stroke-width="5" stroke-linecap="round"/>
+   <path d="M206 181q-25-8-27-30 31-2 44 26-8 6-17 4Z" fill="#80ac70" stroke="#f9efc8" stroke-width="2.5"/>
+   <path d="M245 177q10-34 38-36-4 26-21 36-10 5-17 0Z" fill="#7da77e" stroke="#f9efc8" stroke-width="2.5"/>
+  </g>
+  <g class="world-stage-art" data-tree-stage="1" filter="url(#wt-shadow)">
+   <path d="M210 246q-7-23 4-41l20-25 1-41 9-4 5 51 29 52q-38 23-68 8Z" fill="#ad7956"/>
+   <path d="M191 171q-10-16 6-31-1-26 27-31 19-28 43-7 29-4 30 26 18 11 7 35-9 25-45 20-32 22-68-12Z" fill="#82a76f" stroke="#f4ecc2" stroke-width="3"/>
+   <ellipse cx="233" cy="134" rx="34" ry="22" fill="#a1bd79"/>
+  </g>
+  <g class="world-stage-art" data-tree-stage="2" filter="url(#wt-shadow)">
+   <path d="M199 247q28-23 33-55l-18-25 8-8 17 15 7-52 9 2-4 52 25-24 7 8-24 31q-2 31 34 54-46 25-94 2Z" fill="#a97253"/>
+   <path d="M141 173q-25-23-3-45-4-31 31-37 15-32 51-22 24-34 56-11 42-4 48 36 38 11 28 44 10 37-40 47-23 20-62 6-42 15-65-6-30 6-44-12Z" fill="#6f9a65" stroke="#f4ecc2" stroke-width="3.3"/>
+   <path d="M154 140q10-27 40-23 18-27 43-17 20-27 48-9 24 5 28 32-18 20-45 13-31 23-57 11-37 12-57-7Z" fill="#9abb77"/>
+  </g>
+  <g class="world-stage-art" data-tree-stage="3" filter="url(#wt-shadow)">
+   <path d="M172 249q50-23 55-64l-25-31 9-10 28 24 4-53 12-3 6 56 23-28 11 6-26 45q3 35 53 54-84 35-150 4Z" fill="#92674a"/>
+   <path d="M94 165q-18-22 4-44-5-26 32-44 18-33 52-29 22-31 57-18 32-23 63 3 47-5 58 29 40 6 47 36 17 16 6 42-4 34-45 37-25 27-69 14-25 19-59 6-45 25-81 3-37 4-65-35Z" fill="#587e5a" stroke="#fff2c4" stroke-width="4"/>
+   <path d="M111 137q34-42 78-37 31-36 69-23 34-31 71-11 39 14 53 52-19 27-53 29-29 12-61 2-32 17-76 6-38 7-81-18Z" fill="#88ae70"/>
+   <circle cx="325" cy="91" r="17" fill="#ced17d" opacity=".75"/><circle cx="181" cy="116" r="20" fill="#c1cf83" opacity=".8"/>
+  </g>
+  <g class="world-stage-art" data-tree-stage="4" filter="url(#wt-shadow)">
+   <path d="M151 252q51-21 73-57l-35-41 9-13 38 30 5-66 15-2 11 69 39-38 12 12-42 49q19 37 71 48-101 37-196 9Z" fill="#91634a"/>
+   <path d="M163 251q49-13 82-49 14 38 56 55-76 17-138-6Z" fill="#b77d52"/>
+   <path d="M68 163q-22-27 4-49 2-41 45-54 13-30 48-31 25-33 62-20 32-24 65 2 40-9 69 24 49 0 54 40 31 12 33 47 13 35-41 55-32 18-61 8-34 26-67 16-36 25-80 9-35 11-67-7-41 0-64-40Z" fill="#527c55" stroke="#fff1c3" stroke-width="4"/>
+   <path d="M99 136q-10-30 33-44 12-26 53-33 23-30 65-20 30-27 62-8 27 4 40 23 37 6 54 33 18 24-8 39-18 14-46 11-40 31-87 16-45 16-80 4-49 10-86-21Z" fill="#8ab56e"/>
+   <path d="M147 102q24-27 54-26 30-28 66-19 31-20 58-1-3 22-34 34-36-6-74 11-43 19-70 1Z" fill="#bcd07f"/>
+   <path d="M126 129l8-7 6 8-7 6Zm195-23 7-9 8 7-7 8ZM253 73l6-10 9 8-8 8Z" fill="#f7dc8c"/>
+  </g>
+  <path d="M0 265q68-15 118 5 61 17 125 6 92-16 237-13v37H0Z" fill="#becc9d"/>
+  <g fill="#fff1cf"><circle cx="110" cy="253" r="2"/><circle cx="343" cy="245" r="3"/><circle cx="366" cy="258" r="2"/><circle cx="124" cy="244" r="2"/></g>
+ </svg>
+ <div id="world-tree-home-live" class="world-home-live" hidden></div>
+ <button type="button" id="world-tree-open" class="world-tree-hit" aria-haspopup="dialog" aria-controls="world-tree-dialog"><span>看世界树</span></button>
+ <button type="button" id="world-tree-talk" class="world-tree-talk">和世界树说话</button>
+ <button type="button" id="world-tree-spin" class="world-tree-spin" hidden>转一转</button>
+ <p id="world-tree-home-count" class="world-tree-home-count">小苗 · 0 个词</p>
+</div>
+   <div id="pet-art" class="world-help-mascot" aria-hidden="true" inert><div class="stage-fallback"></div></div>
    <details id="leaf-progress" hidden><summary id="sprout-count"></summary><div class="leaf-shelf"></div></details>
   </section>
   <section class="study-leaf" aria-label="英语练习簿">
@@ -73,14 +127,14 @@
    </article>
    <section class="study-card" id="support-panel" role="alert" tabindex="-1" hidden><h2 id="help-title"></h2><p id="help-copy"></p><button type="button" id="help-return">回到手账</button></section>
   </section>
-  <aside class="letters" id="companion" tabindex="-1" aria-label="和伙伴说说近况">
-    <div id="chat-feed" role="log" aria-live="polite" aria-label="窗边对话"></div>
+  <aside class="letters" id="companion" tabindex="-1" aria-label="和世界树对话">
+    <div id="chat-feed" role="log" aria-live="polite" aria-label="世界树对话"></div>
     <div id="chat-action" hidden></div>
-    <div class="letter-presets"><button data-chat="今天有点累">有点累</button><button data-chat="我想听一句">听一句</button><button data-chat="我想读一篇短文">读一篇</button></div>
-    <form class="letter-form" id="chat-form"><textarea id="chat-input" rows="1" aria-label="跟伙伴说说近况" aria-describedby="chat-count chat-warning" data-budget="400" autocomplete="off" placeholder="和我说说今天吧…" enterkeyhint="send"></textarea><button class="primary" id="chat-send">发送</button></form><div class="draft-budget" id="chat-budget" hidden><p class="hint" id="chat-count"></p><p class="hint" role="status" id="chat-warning"></p><div class="response-actions" id="chat-actions" hidden><button type="button" id="chat-help">查看帮助</button><button type="button" id="chat-clear">清空重写</button></div></div>
-    <div class="day-actions"><span class="hint">离线角色 · 聊天原文不存档</span><button class="quiet" id="help-open">需要帮助</button></div>
+    <div class="letter-presets"><button data-chat="今天有点累">有点累</button><button data-chat="我想看听力原文">听力原文</button><button data-chat="我想读一篇短文">读一篇</button></div>
+    <form class="letter-form" id="chat-form"><textarea id="chat-input" rows="1" aria-label="想对世界树说的话" aria-describedby="chat-count chat-warning" data-budget="400" autocomplete="off" placeholder="说说吧…" enterkeyhint="send"></textarea><button class="primary" id="chat-send">发送</button></form><div class="draft-budget" id="chat-budget" hidden><p class="hint" id="chat-count"></p><p class="hint" role="status" id="chat-warning"></p><div class="response-actions" id="chat-actions" hidden><button type="button" id="chat-help">查看帮助</button><button type="button" id="chat-clear">清空重写</button></div></div>
+    <div class="day-actions"><span class="hint">手账内置回应 · 聊天原文不存档</span><button class="quiet" id="help-open">需要帮助</button></div>
     <details id="why"><summary>为什么这样回答</summary><p id="why-text"></p></details>
-    <a class="goto-book" href="#leaves">回到手账</a>
+    <a class="goto-book" href="#leaves">回到词卡</a>
   </aside>
  </main>
 </div>
@@ -91,11 +145,35 @@
  <path d="M13 12Q10 3 22 2Q22 12 13 12Z" fill="#8ab759"/>
  <path d="M14 11L19 6M9 13L5 10" stroke="#d8eaaa" stroke-width="1.3" stroke-linecap="round"/>
 </svg></template>
+<dialog id="world-tree-dialog" class="world-dialog" aria-labelledby="world-tree-title" aria-describedby="world-tree-about">
+ <header class="world-dialog-head"><div><span class="world-kicker">词叶手账</span><h2 id="world-tree-title" tabindex="-1">世界树</h2></div><div class="world-dialog-actions"><button type="button" id="world-dialog-talk">和世界树说话</button><button type="button" id="world-tree-close">回到词卡</button></div></header>
+ <div class="world-dialog-body" id="world-tree-body">
+  <p id="world-tree-about">树随学过的不同单词长大，回看不计数。</p>
+  <div class="world-layout">
+   <section aria-label="世界树全景">
+    <div id="world-tree-picture" class="world-picture" data-stage="0">
+     <div id="world-tree-static" class="world-static" aria-hidden="true"></div>
+     <div id="world-tree-viewport" class="world-three" hidden></div>
+    </div>
+    <p id="world-tree-mode" role="status" class="hint"></p>
+   </section>
+   <section class="world-leaf-section" aria-labelledby="world-leaves-title">
+    <h3 id="world-leaves-title">最近的词叶</h3>
+    <p class="hint" id="world-tree-count"></p>
+    <div id="world-tree-words" class="world-leaf-list"></div>
+   </section>
+  </div>
+  <div id="world-tree-chat-slot"></div>
+ </div>
+</dialog>
+<dialog id="world-leaf-dialog" class="world-leaf-dialog" aria-labelledby="tree-leaf-word">
+ <h2 id="tree-leaf-word" lang="en"></h2><p id="tree-leaf-meaning"></p><p id="tree-leaf-due"></p><button type="button" id="world-leaf-close">回到世界树</button>
+</dialog>
 <dialog id="keepsake" aria-labelledby="leaf-name"><h2 id="leaf-name" lang="en"></h2><p id="leaf-meaning"></p><blockquote id="leaf-example"></blockquote><p id="leaf-due"></p><button id="leaf-close" class="primary">收起词苗</button></dialog>
 <dialog id="settings" aria-labelledby="settings-title">
  <header class="prefs-top"><h2 id="settings-title">偏好与备份</h2><button type="button" id="settings-close">关闭</button></header>
  <form id="preferences">
-  <div class="prefs-fields"><label>窗边的伙伴<select id="pref-persona"><option>小芽</option><option>林屿</option><option>苏晚</option></select></label>
+  <div class="prefs-fields"><label hidden>旧版伙伴<select id="pref-persona"><option>小芽</option><option>林屿</option><option>苏晚</option></select></label>
    <label>画面<select id="pref-art"><option value="auto">自动</option><option value="mono">黑白极简</option></select></label>
    <label>每日词卡目标<input id="pref-target" type="number" min="1" max="20" required inputmode="numeric"></label><label>考试日（选填）<input id="pref-exam" type="date"></label>
   </div>
@@ -109,6 +187,28 @@
   <p id="backup-status" class="hint" role="status"></p>
   <section id="restore-confirm" class="callout" hidden><p>用备份替换这本手账的进度吗？</p><div class="response-actions"><button id="restore-apply" class="primary">确认恢复</button><button id="restore-cancel">取消</button></div></section>
   <details><summary>词表与许可</summary><div id="licenses"></div></details>
+  <details><summary>Three.js r180 · MIT</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+</pre></details>
  </section>
 </dialog>
 <noscript>打开浏览器的 JavaScript 功能后，才能使用手账。</noscript>
