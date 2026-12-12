@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#faf6ed">
+<title>小芽手账 · 窗边的英语练习簿</title>
+<!-- INLINE_STYLE -->
+</head>
+<body data-time="morning">
+<a href="#leaves" class="skip-link">跳到手账</a>
+<div class="journal-frame">
+ <header class="folio-header">
+  <div class="brandmark">
+   <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><path fill="#ebc582" d="M9 36Q11 28 23 28T40 36L36 40H12Z"/><path fill="none" stroke="#355d45" stroke-width="2.3" stroke-linecap="round" d="M23 33Q26 19 17 17M23 27Q24 16 32 12"/><path fill="#5a9565" d="M23 23C7 25 6 17 5 10Q23 9 23 23"/><path fill="#8db57a" d="M24 20C24 11 30 5 43 5Q40 23 24 20"/><path fill="none" stroke="#e0eed2" stroke-width="1.4" stroke-linecap="round" d="M24 20L36 11M22 22L12 15"/><circle cx="35" cy="28" r="2.5" fill="#df9269"/></svg>
+   <div><h1>小芽手账</h1><span lang="en">SPROUT JOURNAL</span></div>
+  </div>
+  <time class="date-slip" id="paper-date"><strong id="date-label"></strong><span id="weekday"></span></time>
+  <nav class="mast-tools" aria-label="手账工具"><a href="#companion" class="goto-window">窗边</a><button id="settings-open">偏好与备份</button></nav>
+ </header>
+ <p class="callout" role="status" id="storage-notice" hidden></p>
+ <main class="journal-spread">
+  <section class="greenhouse" aria-labelledby="desk-title">
+   <div class="window-title"><h2 id="desk-title">小芽的窗边</h2><span id="period-tag"></span></div>
+   <div id="pet-art"><div class="stage-fallback" aria-hidden="true"></div></div>
+   <details id="leaf-progress" hidden><summary id="sprout-count"></summary><div class="leaf-shelf"></div></details>
+  </section>
+  <section class="study-leaf" aria-label="英语练习簿">
+   <nav class="lead-tabs" role="tablist" aria-label="翻页" id="leaves">
+    <button id="tab-today" data-tab="today" role="tab" aria-selected="true" aria-controls="panel-today">今日词卡</button>
+    <button id="tab-sentence" data-tab="sentence" role="tab" aria-selected="false" aria-controls="panel-sentence" tabindex="-1">写个句子</button>
+    <button id="tab-practice" data-tab="practice" role="tab" aria-selected="false" aria-controls="panel-practice" tabindex="-1">专项练习</button>
+    <button id="tab-journal" data-tab="journal" role="tab" aria-selected="false" aria-controls="panel-journal" tabindex="-1">学习足迹</button>
+   </nav>
+   <article id="panel-today" role="tabpanel" aria-labelledby="tab-today">
+    <div class="day-count"><div><span id="day-greeting">今日进度</span><b id="progress" aria-live="polite">0 / 5 张</b></div>
+     <div class="level-switch" role="group" aria-label="选择级别"><button data-level="4" aria-pressed="true">四级</button><button data-level="6" aria-pressed="false">六级</button></div>
+    </div>
+    <progress id="progress-track" aria-label="今日词卡进度" max="5" value="0"></progress>
+    <section id="word-card" data-side="front" class="study-card" aria-labelledby="word">
+     <div class="card-ribbon"><span id="word-tag"></span><span id="word-index" lang="en"></span></div>
+     <div class="word-line"><h2 id="word" lang="en"></h2><button class="ear" id="word-speak" aria-label="播放单词发音"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3Z M16 8q4 4 0 8 M19 5q7 7 0 14"/></svg></button></div>
+     <p id="ipa" lang="en"></p><p id="audio-status" role="status" class="hint"></p>
+     <div id="word-front"><p>先猜词义，再翻面。</p><button class="primary" id="word-reveal">翻开释义</button></div>
+     <div id="word-back" hidden><strong id="meaning"></strong><p id="collocation" lang="en"></p>
+      <blockquote id="example-box"><p id="example" lang="en"></p><p id="translation"></p></blockquote>
+      <p class="hint">记得有多清楚？</p><div class="memory-grades" role="group" aria-label="记忆程度"><button data-grade="1">忘了</button><button data-grade="2">模糊</button><button data-grade="3">记得</button><button data-grade="4">很熟</button></div>
+     </div>
+    </section>
+    <section id="word-end" class="study-card" hidden><h2 id="end-title"></h2><p id="end-note"></p><button id="end-action" class="primary"></button></section>
+    <div class="day-actions"><p id="learning-note" role="status" class="hint"></p><button class="quiet" id="rest-toggle">今天休息</button></div>
+    <details class="lookup" id="dictionary"><summary>口袋词典 <span id="dictionary-note"></span></summary><label for="dictionary-query">输入英文或中文释义</label><input id="dictionary-query" placeholder="例如 adapt" type="search" maxlength="72" autocomplete="off"><p id="dictionary-count" tabindex="-1" role="status" class="hint"></p><ul id="dictionary-results"></ul><div class="response-actions" id="lookup-controls"></div></details>
+   </article>
+   <article id="panel-sentence" role="tabpanel" aria-labelledby="tab-sentence" hidden>
+    <div class="study-card writing-sheet">
+     <div class="word-line"><h2 id="sentence-word" lang="en"></h2><button id="sentence-change">换个词</button></div>
+     <div class="writing-mode" role="group" aria-label="练习方式"><button id="free-mode" aria-pressed="true">自由造句</button><button id="guided-mode" aria-pressed="false">译一句</button></div>
+     <p id="guided-copy" class="callout" hidden></p>
+     <form id="sentence-form"><label for="sentence-input">用这个词写一句英文</label><textarea id="sentence-input" rows="3" aria-describedby="sentence-count sentence-warning" data-budget="420" lang="en" placeholder="Write a sentence…" autocomplete="off"></textarea><div class="draft-budget" id="sentence-budget" hidden><p class="hint" id="sentence-count"></p><p class="hint" role="status" id="sentence-warning"></p><div class="response-actions" id="sentence-actions" hidden><button type="button" id="sentence-help">查看帮助</button><button type="button" id="sentence-clear">清空重写</button></div></div>
+      <div class="response-actions"><button id="sentence-submit" class="primary">看看用法</button><button type="button" class="review-link" id="sentence-cue" aria-controls="sentence-feedback" hidden></button></div>
+     </form><section class="callout" id="sentence-feedback" tabindex="-1" aria-label="详细反馈" role="status" hidden></section>
+    </div>
+   </article>
+   <article id="panel-practice" role="tabpanel" aria-labelledby="tab-practice" hidden>
+    <section class="study-card exercise-sheet" id="practice">
+     <div class="level-switch" role="group" aria-label="选择专项级别"><button data-level="4" aria-pressed="true">四级</button><button data-level="6" aria-pressed="false">六级</button></div>
+     <label for="practice-select">专项练习册</label><select id="practice-select"></select><p class="hint" id="practice-note">原创练习 · 非考试真题</p>
+     <div id="practice-work"></div>
+    </section>
+   </article>
+   <article id="panel-journal" role="tabpanel" aria-labelledby="tab-journal" hidden>
+    <section class="study-card diary-sheet"><h2>最近七天</h2><ol id="week"></ol><p class="hint">叶子代表学习，圆点代表休息。</p><dl id="metrics"></dl><h3>今天种下的词</h3><div class="leaf-shelf" id="all-leaves"></div><h3>可以再温习的词</h3><div id="weak-words" class="letter-presets"></div></section>
+   </article>
+   <section class="study-card" id="support-panel" role="alert" tabindex="-1" hidden><h2 id="help-title"></h2><p id="help-copy"></p><button type="button" id="help-return">回到手账</button></section>
+  </section>
+  <aside class="letters" id="companion" tabindex="-1" aria-label="和伙伴说说近况">
+    <div id="chat-feed" role="log" aria-live="polite" aria-label="窗边对话"></div>
+    <div id="chat-action" hidden></div>
+    <div class="letter-presets"><button data-chat="今天有点累">有点累</button><button data-chat="我想听一句">听一句</button><button data-chat="我想读一篇短文">读一篇</button></div>
+    <form class="letter-form" id="chat-form"><textarea id="chat-input" rows="1" aria-label="跟伙伴说说近况" aria-describedby="chat-count chat-warning" data-budget="400" autocomplete="off" placeholder="和我说说今天吧…" enterkeyhint="send"></textarea><button class="primary" id="chat-send">发送</button></form><div class="draft-budget" id="chat-budget" hidden><p class="hint" id="chat-count"></p><p class="hint" role="status" id="chat-warning"></p><div class="response-actions" id="chat-actions" hidden><button type="button" id="chat-help">查看帮助</button><button type="button" id="chat-clear">清空重写</button></div></div>
+    <div class="day-actions"><span class="hint">离线角色 · 聊天原文不存档</span><button class="quiet" id="help-open">需要帮助</button></div>
+    <details id="why"><summary>为什么这样回答</summary><p id="why-text"></p></details>
+    <a class="goto-book" href="#leaves">回到手账</a>
+  </aside>
+ </main>
+</div>
+<template id="tiny-sprout"><svg aria-hidden="true" width="22" height="25" viewBox="0 0 24 28" fill="none">
+ <path d="M4 24Q9 16 17 21L21 24Q12 27 4 24" fill="#d2a069"/>
+ <path d="M12 21Q13 12 8 11M12 16Q12 9 17 7" stroke="#406a46" stroke-width="1.8" stroke-linecap="round"/>
+ <path d="M11.5 15Q2 15 1 6Q12 6 11.5 15Z" fill="#689e60"/>
+ <path d="M13 12Q10 3 22 2Q22 12 13 12Z" fill="#8ab759"/>
+ <path d="M14 11L19 6M9 13L5 10" stroke="#d8eaaa" stroke-width="1.3" stroke-linecap="round"/>
+</svg></template>
+<dialog id="keepsake" aria-labelledby="leaf-name"><h2 id="leaf-name" lang="en"></h2><p id="leaf-meaning"></p><blockquote id="leaf-example"></blockquote><p id="leaf-due"></p><button id="leaf-close" class="primary">收起词苗</button></dialog>
+<dialog id="settings" aria-labelledby="settings-title">
+ <header class="prefs-top"><h2 id="settings-title">偏好与备份</h2><button type="button" id="settings-close">关闭</button></header>
+ <form id="preferences">
+  <div class="prefs-fields"><label>窗边的伙伴<select id="pref-persona"><option>小芽</option><option>林屿</option><option>苏晚</option></select></label>
+   <label>画面<select id="pref-art"><option value="auto">自动</option><option value="mono">黑白极简</option></select></label>
+   <label>每日词卡目标<input id="pref-target" type="number" min="1" max="20" required inputmode="numeric"></label><label>考试日（选填）<input id="pref-exam" type="date"></label>
+  </div>
+  <label class="motion-toggle"><input type="checkbox" id="pref-motion"> 减少动效</label>
+  <label class="motion-toggle"><input type="checkbox" id="pref-sound"> 纸张与发芽音效（本次打开）</label><button class="primary">保存偏好</button>
+ </form>
+ <section class="binding"><h3>把手账带走</h3>
+  <p class="hint">用同一浏览器打开同一份文件。移动文件或清理数据前，先导出备份。</p>
+  <label for="backup-password">备份密码（至少八个字符）</label><input id="backup-password" type="password" minlength="8" maxlength="120" autocomplete="off">
+  <div class="response-actions"><button id="backup-export">导出加密备份</button><button id="backup-choose">选择备份文件</button><input type="file" id="backup-import" accept=".json,application/json" hidden></div>
+  <p id="backup-status" class="hint" role="status"></p>
+  <section id="restore-confirm" class="callout" hidden><p>用备份替换这本手账的进度吗？</p><div class="response-actions"><button id="restore-apply" class="primary">确认恢复</button><button id="restore-cancel">取消</button></div></section>
+  <details><summary>词表与许可</summary><div id="licenses"></div></details>
+ </section>
+</dialog>
+<noscript>打开浏览器的 JavaScript 功能后，才能使用手账。</noscript>
+<!-- INLINE_DATA -->
+<!-- INLINE_VISUAL -->
+<!-- INLINE_CODE -->
+</body>
+</html>

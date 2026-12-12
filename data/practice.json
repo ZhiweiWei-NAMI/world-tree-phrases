@@ -1,0 +1,203 @@
+{
+  "schema": 1,
+  "source": "原创练习，非四六级官方真题",
+  "audioLabel": "公开版提供听力原文，不附录音",
+  "items": [
+    {
+      "id": "L4-01",
+      "level": 4,
+      "type": "listening",
+      "title": "学习小组改时间",
+      "prompt": "When is the group meeting now?",
+      "options": [
+        "Wednesday at noon",
+        "Wednesday at two",
+        "Thursday at two",
+        "Thursday at noon"
+      ],
+      "answerIndex": 2,
+      "explanation": "Wednesday at noon 是原安排；so 后说明改至周四下午两点。房号不是时间。",
+      "transcript": "Our group planned to meet at noon on Wednesday. The library is closing early that day, so let’s meet on Thursday at two in the afternoon. The room number is still sixteen.",
+      "correctIndex": 2,
+      "skill": "listening"
+    },
+    {
+      "id": "L4-02",
+      "level": 4,
+      "type": "listening",
+      "title": "乘车之后",
+      "prompt": "What should the passenger do first after getting off the bus?",
+      "options": [
+        "Cross at the lights",
+        "Walk past the bookshop",
+        "Take the small path",
+        "Enter the clinic"
+      ],
+      "answerIndex": 1,
+      "explanation": "stay on this side 与 then cross 确定了先后：先走过书店，再在红绿灯处过马路。",
+      "transcript": "When you get off the bus, stay on this side of the road. Walk past the bookshop, then cross at the lights. The clinic is on your left. Don’t take the small path next to the bus stop.",
+      "correctIndex": 1,
+      "skill": "listening"
+    },
+    {
+      "id": "L6-01",
+      "level": 6,
+      "type": "listening",
+      "title": "午间实验",
+      "prompt": "What does the speaker say the trial can show?",
+      "options": [
+        "The room caused the change in focus",
+        "Most employees need a quiet room",
+        "Some employees would use the room",
+        "The volunteers represent the whole office"
+      ],
+      "answerIndex": 2,
+      "explanation": "结尾只承认可用性：有人愿意使用。自选参与且无对照组，不能推出房间提高了专注力。",
+      "transcript": "For two weeks, one floor of the office offered a quiet room at lunch. Most volunteers said they felt more focused afterwards. However, they chose whether to take part, and we had no comparison group. The trial shows that some employees would use the room. It cannot show that the room caused the change in focus.",
+      "correctIndex": 2,
+      "skill": "listening"
+    },
+    {
+      "id": "R4-01",
+      "level": 4,
+      "type": "reading",
+      "title": "晚一点开门",
+      "prompt": "Why did some members stop coming on Mondays?",
+      "options": [
+        "They had nothing to repair",
+        "Monday no longer fit their schedule",
+        "The café closed on Saturday",
+        "Repairs became more expensive"
+      ],
+      "answerIndex": 1,
+      "explanation": "before work 与 could no longer fit a visit 说明开门更晚与上班前安排冲突；需求没有减少。",
+      "passage": "The repair café tried opening an hour later on Mondays. The first week seemed quieter, but this was not because fewer things needed fixing. Several members who usually visited before work could no longer fit a visit into their morning. Saturday hours did not change.",
+      "correctIndex": 1,
+      "skill": "reading"
+    },
+    {
+      "id": "R4-02",
+      "level": 4,
+      "type": "reading",
+      "title": "替代包装",
+      "prompt": "What does “this change” refer to?",
+      "options": [
+        "Raising the price of bread",
+        "Ordering bread every week",
+        "Offering paper bags by default",
+        "Asking customers to buy more bread"
+      ],
+      "answerIndex": 2,
+      "explanation": "This change 回指上一句现在以纸袋为默认，而不是后句提到的价格。",
+      "passage": "The bakery once packed every loaf in a plastic bag. It now offers a paper bag unless customers bring their own. This change has reduced the number of plastic bags the shop orders each week. It has not changed the price of the bread.",
+      "correctIndex": 2,
+      "skill": "reading"
+    },
+    {
+      "id": "R6-01",
+      "level": 6,
+      "type": "reading",
+      "title": "长椅旁的证据",
+      "prompt": "What conclusion is justified by this comparison?",
+      "options": [
+        "Benches increased total park visits by twenty percent",
+        "Noon counts were higher, but the cause is uncertain",
+        "Benches were unused outside school hours",
+        "School holidays always bring more visitors"
+      ],
+      "answerIndex": 1,
+      "explanation": "可确认的是两次午间观测差异；假期条件不同，且没有全天数据，不能归因为长椅。",
+      "passage": "After the park added benches, the number of visitors recorded at noon rose by a fifth. The new count was taken during a school holiday, while the original count was taken in term time. Morning and evening visits were not recorded.",
+      "correctIndex": 1,
+      "skill": "reading"
+    },
+    {
+      "id": "R6-02",
+      "level": 6,
+      "type": "reading",
+      "title": "不要把两批人混在一起",
+      "prompt": "Which statement is consistent with the report?",
+      "options": [
+        "All eighteen students replied by Friday",
+        "Four of the second group replied on Monday",
+        "The first group all replied by Friday",
+        "Both groups received the same practice"
+      ],
+      "answerIndex": 2,
+      "explanation": "按组读 all 和 only：第一组十二人全部周五前反馈；第二组六人里仅两人、周一到。",
+      "passage": "All twelve students who finished the first task sent feedback by Friday. Of the six who joined halfway through, only two sent comments, and both arrived on Monday. The report kept these groups separate because they had different amounts of practice.",
+      "correctIndex": 2,
+      "skill": "reading"
+    },
+    {
+      "id": "T4-01",
+      "level": 4,
+      "type": "translation",
+      "title": "借伞不忘记录",
+      "prompt": "译成英语：下雨时，如果你从前台借了伞，请先在登记本上写下名字，离开前把伞还回来。",
+      "reference": "If you borrow an umbrella from the front desk when it rains, please write your name in the sign-out book first and return the umbrella before you leave.",
+      "rubric": [
+        "保留借伞的条件与前台位置",
+        "先登记再归还",
+        "归还的截止点是离开前；可用不同自然译法"
+      ],
+      "skill": "translation"
+    },
+    {
+      "id": "T6-01",
+      "level": 6,
+      "type": "translation",
+      "title": "限制结论",
+      "prompt": "译成英语：虽然不少参与者说自己更容易集中注意力，但这项试点没有设置对照组。因此，研究人员只能说有些人愿意使用这间休息室，不能断言它提高了专注力。",
+      "reference": "Although many participants said they could concentrate more easily, the pilot had no comparison group. The researchers could therefore conclude only that some people were willing to use the room, not that it improved concentration.",
+      "rubric": [
+        "交代让步与缺对照",
+        "区分使用意愿与因果结论",
+        "保留只能、不能等限定"
+      ],
+      "skill": "translation"
+    },
+    {
+      "id": "W4-01",
+      "level": 4,
+      "type": "writing",
+      "title": "写一封改约邮件",
+      "prompt": "给学习伙伴写一封 80–110 词英文邮件：说明为什么原定周三无法赴约，给一项备选时间与地点，并请求对方确认。",
+      "reference": "Hi Lin, I’m writing to change our Wednesday study session. My lab meeting was moved to the same afternoon, so I won’t be able to reach the library on time. Could we meet on Thursday at two in the reading room on the second floor instead? I can bring the practice questions and the notes from our last session. If Thursday is inconvenient, please let me know which afternoon works better for you. Thanks for being flexible. See you soon!",
+      "rubric": [
+        "理由、替代时间与地点都明确",
+        "有可回复的确认问句",
+        "语气适合学习伙伴"
+      ],
+      "skill": "writing"
+    },
+    {
+      "id": "W6-01",
+      "level": 6,
+      "type": "writing",
+      "title": "小试点，大结论？",
+      "prompt": "写 120–160 词英文短文：校园正在试行午休静音室。说明可能价值、至少一项证据限制、以及怎样设计下一轮评估。",
+      "reference": "A quiet room could give students a place to rest without leaving the library. Early comments suggest that some students value it, especially when other areas are crowded. However, favourable feedback alone cannot establish that the room improves concentration. People who chose to visit may differ from those who did not, and the busiest weeks may also affect the results. I would continue the pilot and record use at fixed times across several ordinary weeks. A comparable floor without a room could provide a useful baseline. Participants on both floors could complete the same short attention task before and after lunch. The school should also track whether the room remains accessible to students who do not visit regularly. These measures would help it decide whether to expand the service.",
+      "rubric": [
+        "有价值与有限性，不把反馈当因果",
+        "比较组、时间窗或具体测量可执行",
+        "观点连贯、用语清楚；不是自动估分"
+      ],
+      "skill": "writing"
+    },
+    {
+      "id": "S4-01",
+      "level": 4,
+      "type": "speaking",
+      "title": "一分钟小复盘",
+      "prompt": "用英语说 30–60 秒：今天练了什么、哪一步更顺手、下次打算做哪一小步。可以不录音。",
+      "reference": "Today I practised a short listening task. The second time, I paid attention to words such as before and after, so the order made more sense. Next time, I’ll listen once without reading the text and write down just two key words.",
+      "rubric": [
+        "按今天、发现、下一步组织",
+        "关键词可听清即可",
+        "不因停顿扣分，不保存你的录音"
+      ],
+      "skill": "speaking"
+    }
+  ]
+}
